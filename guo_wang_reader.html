@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guo & Wang — Digital Book</title>
+<style>
+:root{--bg:#171717;--paper:#f7f0df;--ink:#30291f;--muted:#8c806d;--accent:#a8794e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#333 0,#171717 65%);color:#eee;font-family:Georgia,serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;font-family:system-ui,sans-serif}
+.brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#d9c7ae}
+header button,.controls button{background:#302b26;border:1px solid #5a5045;color:#f4e9d8;border-radius:999px;padding:10px 16px;cursor:pointer}
+main{max-width:980px;margin:20px auto 0;padding:0 18px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#c2b7a8;font:12px system-ui,sans-serif;margin:0 5px 12px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:2px;filter:drop-shadow(0 18px 28px #0009);perspective:1400px}
+.page{background:var(--paper);color:var(--ink);min-height:570px;padding:clamp(26px,5vw,58px);position:relative;overflow:hidden}
+.page.left{border-radius:8px 2px 2px 8px;background:linear-gradient(90deg,#e8dfcd,var(--paper) 7%,var(--paper))}
+.page.right{border-radius:2px 8px 8px 2px;background:linear-gradient(90deg,#eee5d4,var(--paper) 5%,var(--paper))}
+.page h1{font-size:clamp(27px,4vw,42px);font-weight:normal;line-height:1.15;margin:16px 0}
+.page h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-family:system-ui,sans-serif;font-weight:500}
+.page p{font-size:17px;line-height:1.9;text-align:justify;margin:0 0 17px}
+.page .small{font-size:13px;line-height:1.7;color:#766b5c;text-align:left}
+.pageno{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:12px system-ui,sans-serif;color:#9a8d7a}
+.center-cover{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.rule{width:48px;height:1px;background:var(--accent);margin:24px auto}
+.controls{display:flex;justify-content:center;align-items:center;gap:18px;margin:22px 0;font:13px system-ui,sans-serif;color:#d4c8b8}
+.controls button:disabled{opacity:.35;cursor:not-allowed}
+.progress{height:3px;background:#49423a;border-radius:8px;max-width:320px;margin:0 auto 32px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:#c29a70;transition:width .25s}
+.note{max-width:650px;margin:0 auto 36px;color:#a99f92;font:12px/1.6 system-ui,sans-serif;text-align:center}
+@media(max-width:650px){main{margin-top:8px}.book{grid-template-columns:1fr;gap:10px}.page{min-height:520px}.page.left{display:none}.page.right{border-radius:8px}.page p{font-size:16px}.topline{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="brand">A quiet reading room</div><button id="fontBtn" type="button">A− / A+</button></header>
+<main>
+  <div class="topline"><span>GUO &amp; WANG</span><span id="chapterLabel">Sampul</span></div>
+  <section class="book" aria-label="Buku digital">
+    <article class="page left" id="leftPage">
+      <div class="center-cover">
+        <h2>Novel · Digital Edition</h2>
+        <div class="rule"></div>
+        <h1>Guo<br>&amp; Wang</h1>
+        <p class="small">Edisi baca pribadi</p>
+        <div class="rule"></div>
+        <p class="small">Diterjemahkan dalam bahasa Indonesia</p>
+      </div>
+      <div class="pageno">i</div>
+    </article>
+    <article class="page right" id="rightPage">
+      <div class="center-cover">
+        <h2>Digital book</h2>
+        <h1>Guo &amp; Wang</h1>
+        <p class="small">Tekan “Mulai membaca” untuk membuka halaman contoh.</p>
+        <div class="rule"></div>
+        <p class="small">Gunakan tombol untuk berpindah halaman.</p>
+      </div>
+      <div class="pageno">ii</div>
+    </article>
+  </section>
+  <div class="controls">
+    <button id="prev" type="button" disabled>← Sebelumnya</button>
+    <span id="pageLabel">Sampul</span>
+    <button id="next" type="button">Mulai membaca →</button>
+  </div>
+  <div class="progress"><span id="progress"></span></div>
+  <p class="note">Ini prototipe reader dengan cuplikan terjemahan pembuka. Halaman-halaman berikutnya bisa diisi dengan terjemahan yang boleh digunakan; tombol navigasi dan tampilan buku sudah berfungsi.</p>
+</main>
+<script>
+const pages = [
+  {leftTitle:"", left:"", rightTitle:"Bagian Pertama · (1)", right:[
+    "Aku lahir dari keluarga kaya, tetapi tumbuh sebagai orang yang sederhana dan polos. Selain masa ketika hidupku sempat terguncang akibat kecelakaan pesawat yang menimpa kedua orang tuaku, kehidupanku selalu berjalan biasa-biasa saja. Bahkan, dunia percintaanku pun masih kosong.",
+    "Setiap hari, aku hanya menjalani hidup dengan sederhana: melakukan segala sesuatu seperti biasa dan menjadi diriku sendiri. Aku tak pernah memiliki cita-cita besar ataupun keinginan untuk melakukan hal-hal luar biasa. Aku hanya ingin melewati hari demi hari dengan tenang.",
+    "Hampir tiga puluh tahun berlalu dalam ketenangan seperti itu—sampai akhirnya aku bertemu dengannya."
+  ]},
+  {leftTitle:"Tanggal 22 Februari", left:[
+    "Aku masih ingat hari itu: tanggal 22 Februari. Udara masih terasa sangat dingin.",
+    "Sebulan sebelumnya, temanku Xiaoyang bercerita bahwa perusahaan tempatnya bekerja akan memulai sebuah proyek properti besar tahun ini. Ia memintaku membantu menyusun rancangan awal agar bisa menunjukkan hasil kerja yang bagus kepada atasannya.",
+    "Aku memang tak pernah menolak jika dimintai bantuan oleh teman."
+  ], rightTitle:"Malam yang dingin", right:[
+    "Setelah berdiskusi panjang dan melakukan survei lokasi dengan saksama, kami akhirnya menetapkan rancangan tersebut.",
+    "Malam itu aku masih bekerja hingga larut di studio desain kecilku, menuangkan ide-ide ke dalam Mac Pro. Tanpa terasa, waktu sudah lewat tengah malam. Justru pada jam-jam seperti inilah pikiranku terasa paling tajam.",
+    "Di tengah konsentrasi, sebuah suara benturan keras dari luar tiba-tiba membuyarkan lamunanku."
+  ]}
+];
+let index=-1, font=17;
+const left=document.getElementById('leftPage'), right=document.getElementById('rightPage');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+function render(){
+  const cover=index<0;
+  if(cover){
+    left.innerHTML='<div class="center-cover"><h2>Novel · Digital Edition</h2><div class="rule"></div><h1>Guo<br>&amp; Wang</h1><p class="small">Edisi baca pribadi</p><div class="rule"></div><p class="small">Bahasa Indonesia</p></div><div class="pageno">i</div>';
+    right.innerHTML='<div class="center-cover"><h2>Digital book</h2><h1>Guo &amp; Wang</h1><p class="small">Tekan “Mulai membaca” untuk membuka halaman.</p><div class="rule"></div><p class="small">Gunakan tombol untuk berpindah halaman.</p></div><div class="pageno">ii</div>';
+    document.getElementById('chapterLabel').textContent='Sampul';
+    document.getElementById('pageLabel').textContent='Sampul';
+  } else {
+    const p=pages[index];
+    const mk=(title,body,num)=>`<h2>${title||' '}</h2>${(body||[]).map(x=>`<p>${x}</p>`).join('')}<div class="pageno">${num}</div>`;
+    left.innerHTML=mk(p.leftTitle,p.left,index*2+1);
+    right.innerHTML=mk(p.rightTitle,p.right,index*2+2);
+    document.getElementById('chapterLabel').textContent=p.leftTitle||p.rightTitle;
+    document.getElementById('pageLabel').textContent=`Halaman ${index*2+1}–${index*2+2}`;
+  }
+  document.querySelectorAll('.page p').forEach(el=>el.style.fontSize=font+'px');
+  prev.disabled=index<0;
+  next.textContent=index===pages.length-1?'Kembali ke sampul':'Berikutnya →';
+  document.getElementById('progress').style.width=(index<0?0:(index+1)/pages.length*100)+'%';
+}
+prev.addEventListener('click',()=>{if(index>=0)index--;render()});
+next.addEventListener('click',()=>{if(index<pages.length-1)index++;else index=-1;render()});
+document.getElementById('fontBtn').addEventListener('click',()=>{font=font>=21?15:font+2;render()});
+render();
+</script>
+</body>
+</html>
